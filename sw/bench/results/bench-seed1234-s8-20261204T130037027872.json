@@ -1,0 +1,70 @@
+{
+  "schema": "moonarc-bench-v0.1",
+  "timestamp_utc": "2026-12-04T13:00:36.881428+00:00",
+  "config": {
+    "seed": 1234,
+    "d_model": 8,
+    "d_ff": 8,
+    "seq_len": 8,
+    "activation": "silu",
+    "weight_scale": 0.5,
+    "input_scale": 1.0,
+    "repeats": 20,
+    "warmup": 5,
+    "results_dir": null
+  },
+  "accuracy": {
+    "fp8_vs_fp32": {
+      "cosine": 0.9952978239582461,
+      "max_abs_err": 0.6339981555938721,
+      "rms_err": 0.20163824034233427
+    },
+    "mtx_vs_fp32": {
+      "cosine": 0.9952978239582461,
+      "max_abs_err": 0.6339981555938721,
+      "rms_err": 0.20163824034233427
+    },
+    "mtx_vs_fp8": {
+      "cosine": 1.0,
+      "max_abs_err": 0.0,
+      "rms_err": 0.0
+    }
+  },
+  "kv_cache": {
+    "fp32_incremental_vs_full_max_abs": 1.9073486328125e-06,
+    "fp8_incremental_vs_full_max_abs": 0.0,
+    "mtx_decode_vs_fp8_max_abs": 0.0,
+    "mtx_decode_vs_fp32_cosine": 0.9952978185451673
+  },
+  "throughput": {
+    "fp32": {
+      "latency_ms_mean": 0.2450900021358393,
+      "latency_ms_std": 0.37303120217288965,
+      "latency_ms_min": 0.12499999138526618,
+      "tokens_per_s": 32641.07034266563,
+      "matmul_per_s": 32641.07034266563,
+      "repeats": 20
+    },
+    "fp8": {
+      "latency_ms_mean": 8.208235002530273,
+      "latency_ms_std": 1.6802435340673143,
+      "latency_ms_min": 6.371499999659136,
+      "tokens_per_s": 974.6309648217818,
+      "matmul_per_s": 974.6309648217818,
+      "repeats": 20
+    },
+    "mtx": {
+      "latency_ms_mean": 9.432840002409648,
+      "latency_ms_std": 0.8496832400492467,
+      "latency_ms_min": 8.047600014833733,
+      "tokens_per_s": 848.1008898652341,
+      "matmul_per_s": 848.1008898652341,
+      "repeats": 20
+    }
+  },
+  "environment": {
+    "python": "3.14.9",
+    "numpy": "2.5.5",
+    "platform": "Windows-11-10.0.28000-SP0"
+  }
+}

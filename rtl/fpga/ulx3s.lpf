@@ -1,0 +1,21 @@
+# ulx3s.lpf —— ULX3S ECP5-85F 引脚约束（Moonarc MTX demo）
+#
+# ⚠ 核对提示：不同板卡版本（v2.0/v3.0.x）引脚可能不同，
+#   烧录前请对照你手上板子的官方 ulx3s_vXX.lpf 核对以下三组引脚。
+#   时钟 G2（25MHz）为各版本一致项；LED/BUTTON 以官方 LPF 为准。
+
+# 时钟：ULX3S 25MHz 主时钟（核心域 /4 分频 6.25MHz，布线实测 Fmax 10.14MHz 有裕量）
+LOCATE COMP "clk" SITE "G2";
+IOBUF PORT "clk" IO_TYPE=LVCMOS33;
+FREQUENCY PORT "clk" 25 MHZ;
+FREQUENCY NET "clk_core" 6.25 MHZ;
+
+# 复位按钮（低有效，上电自动复位，按钮可手动重置）
+LOCATE COMP "rst_n" SITE "R1";
+IOBUF PORT "rst_n" IO_TYPE=LVCMOS33 PULLMODE=UP;
+
+# LED：done = 绿色慢闪；error = 红色常亮
+LOCATE COMP "led_done" SITE "B2";
+IOBUF PORT "led_done" IO_TYPE=LVCMOS33;
+LOCATE COMP "led_error" SITE "C2";
+IOBUF PORT "led_error" IO_TYPE=LVCMOS33;

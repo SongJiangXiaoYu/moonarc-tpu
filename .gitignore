@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+build/
+*.safetensors
+*.txt
+data/
+
+# publish-safe additions
+.env
+.env.*
+!.env.example
+*.log
+secrets/
+*.key
+*.pem
+.DS_Store
+Thumbs.db
